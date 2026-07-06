@@ -1,0 +1,11 @@
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:74:10:BQ_ReadU16	2
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:98:9:BQ_ReadI16	1
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:103:6:UART_Print	1
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:108:6:BQ_WriteSubcommand	1
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:127:5:main	1
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:242:6:SystemClock_Config	3
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:289:13:MX_I2C1_Init	4
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:337:13:MX_TIM2_Init	4
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:382:13:MX_USART1_UART_Init	5
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:430:13:MX_GPIO_Init	1
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:474:6:Error_Handler	1

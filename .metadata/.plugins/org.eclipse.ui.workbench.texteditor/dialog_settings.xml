@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<item key="replaceBarOpen" value="false"/>
+	<list key="searchhistory">
+		<item value="UART_Print"/>
+		<item value="hi2c1"/>
+		<item value="HAL_I2C_MspInit"/>
+		<item value="i2c_status"/>
+		<item value="i2c_error"/>
+		<item value="HAL_I2C_IsDeviceReady"/>
+		<item value="BQ_ReadU16"/>
+	</list>
+</section>

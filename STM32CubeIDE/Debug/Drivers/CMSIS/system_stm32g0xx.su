@@ -1,0 +1,2 @@
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/system_stm32g0xx.c:187:6:SystemInit	8	static
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/system_stm32g0xx.c:235:6:SystemCoreClockUpdate	32	static
