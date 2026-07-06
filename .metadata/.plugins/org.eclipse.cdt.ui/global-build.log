@@ -1707,3 +1707,514 @@ Finished building: default.size.stdout
  
 Finished building: STM32CubeIDE.list
  
+10:46:33 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:223:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  223 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  23440	     92	   2236	  25768	   64a8	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
+13:06:27 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:235:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  235 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  23508	     92	   2236	  25836	   64ec	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
+13:08:01 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:242:17: warning: unused variable 'cs' [-Wunused-variable]
+  242 |         uint8_t cs = BQ_ReadU8(0x07);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:241:17: warning: unused variable 'sc' [-Wunused-variable]
+  241 |         uint8_t sc = BQ_ReadU8(0x06);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:240:17: warning: unused variable 'bs' [-Wunused-variable]
+  240 |         uint8_t bs = BQ_ReadU8(0x05);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:239:17: warning: unused variable 'sb' [-Wunused-variable]
+  239 |         uint8_t sb = BQ_ReadU8(0x04);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:237:17: warning: unused variable 'sa' [-Wunused-variable]
+  237 |         uint8_t sa = BQ_ReadU8(0x02);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:235:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  235 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  23516	     92	   2236	  25844	   64f4	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
+13:22:16 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'BQ_WriteDataMemoryU16':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:154:18: warning: implicit declaration of function 'BQ_Checksum' [-Wimplicit-function-declaration]
+  154 |     chk_len[0] = BQ_Checksum(addr, data_buf, 2);
+      |                  ^~~~~~~~~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'BQ_SetVcellMode':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:187:24: error: 'CMD_SET_CFGUPDATE' undeclared (first use in this function)
+  187 |     BQ_WriteSubcommand(CMD_SET_CFGUPDATE);
+      |                        ^~~~~~~~~~~~~~~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:187:24: note: each undeclared identifier is reported only once for each function it appears in
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:190:27: error: 'DM_VCELL_MODE' undeclared (first use in this function)
+  190 |     BQ_WriteDataMemoryU16(DM_VCELL_MODE, mode);
+      |                           ^~~~~~~~~~~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:193:24: error: 'CMD_EXIT_CFGUPDATE' undeclared (first use in this function)
+  193 |     BQ_WriteSubcommand(CMD_EXIT_CFGUPDATE);
+      |                        ^~~~~~~~~~~~~~~~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:301:17: warning: unused variable 'cs' [-Wunused-variable]
+  301 |         uint8_t cs = BQ_ReadU8(0x07);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:300:17: warning: unused variable 'sc' [-Wunused-variable]
+  300 |         uint8_t sc = BQ_ReadU8(0x06);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:299:17: warning: unused variable 'bs' [-Wunused-variable]
+  299 |         uint8_t bs = BQ_ReadU8(0x05);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:298:17: warning: unused variable 'sb' [-Wunused-variable]
+  298 |         uint8_t sb = BQ_ReadU8(0x04);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:296:17: warning: unused variable 'sa' [-Wunused-variable]
+  296 |         uint8_t sa = BQ_ReadU8(0x02);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:294:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  294 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+make: *** [Application/User/Core/subdir.mk:31: Application/User/Core/main.o] Error 1
+"make -j20 all" terminated with exit code 2. Build might be incomplete.
+13:22:44 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'BQ_WriteDataMemoryU16':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:159:18: warning: implicit declaration of function 'BQ_Checksum' [-Wimplicit-function-declaration]
+  159 |     chk_len[0] = BQ_Checksum(addr, data_buf, 2);
+      |                  ^~~~~~~~~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:306:17: warning: unused variable 'cs' [-Wunused-variable]
+  306 |         uint8_t cs = BQ_ReadU8(0x07);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:305:17: warning: unused variable 'sc' [-Wunused-variable]
+  305 |         uint8_t sc = BQ_ReadU8(0x06);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:304:17: warning: unused variable 'bs' [-Wunused-variable]
+  304 |         uint8_t bs = BQ_ReadU8(0x05);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:303:17: warning: unused variable 'sb' [-Wunused-variable]
+  303 |         uint8_t sb = BQ_ReadU8(0x04);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:301:17: warning: unused variable 'sa' [-Wunused-variable]
+  301 |         uint8_t sa = BQ_ReadU8(0x02);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:299:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  299 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+/home/eunseon/st/stm32cubeide_1.18.1/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: ./Application/User/Core/main.o: in function `BQ_WriteDataMemoryU16':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:159:(.text.BQ_WriteDataMemoryU16+0x50): undefined reference to `BQ_Checksum'
+collect2: error: ld returned 1 exit status
+make: *** [makefile:65: STM32CubeIDE.elf] Error 1
+"make -j20 all" terminated with exit code 2. Build might be incomplete.
+13:24:19 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:319:17: warning: unused variable 'cs' [-Wunused-variable]
+  319 |         uint8_t cs = BQ_ReadU8(0x07);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:318:17: warning: unused variable 'sc' [-Wunused-variable]
+  318 |         uint8_t sc = BQ_ReadU8(0x06);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:317:17: warning: unused variable 'bs' [-Wunused-variable]
+  317 |         uint8_t bs = BQ_ReadU8(0x05);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:316:17: warning: unused variable 'sb' [-Wunused-variable]
+  316 |         uint8_t sb = BQ_ReadU8(0x04);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:314:17: warning: unused variable 'sa' [-Wunused-variable]
+  314 |         uint8_t sa = BQ_ReadU8(0x02);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:312:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  312 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  23984	     92	   2236	  26312	   66c8	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
+13:24:51 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-size  STM32CubeIDE.elf 
+   text	   data	    bss	    dec	    hex	filename
+  23984	     92	   2236	  26312	   66c8	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+13:43:49 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'BQ_WaitCfgUpdate':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:208:36: error: 'BATT_STATUS_REG' undeclared (first use in this function)
+  208 |         uint16_t batt = BQ_ReadU16(BATT_STATUS_REG);
+      |                                    ^~~~~~~~~~~~~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:208:36: note: each undeclared identifier is reported only once for each function it appears in
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:212:24: error: 'BATT_CFGUPDATE' undeclared (first use in this function); did you mean 'CMD_SET_CFGUPDATE'?
+  212 |             if (batt & BATT_CFGUPDATE) return 1;
+      |                        ^~~~~~~~~~~~~~
+      |                        CMD_SET_CFGUPDATE
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:362:17: warning: unused variable 'cs' [-Wunused-variable]
+  362 |         uint8_t cs = BQ_ReadU8(0x07);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:361:17: warning: unused variable 'sc' [-Wunused-variable]
+  361 |         uint8_t sc = BQ_ReadU8(0x06);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:360:17: warning: unused variable 'bs' [-Wunused-variable]
+  360 |         uint8_t bs = BQ_ReadU8(0x05);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:359:17: warning: unused variable 'sb' [-Wunused-variable]
+  359 |         uint8_t sb = BQ_ReadU8(0x04);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:357:17: warning: unused variable 'sa' [-Wunused-variable]
+  357 |         uint8_t sa = BQ_ReadU8(0x02);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:355:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  355 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+make: *** [Application/User/Core/subdir.mk:31: Application/User/Core/main.o] Error 1
+"make -j20 all" terminated with exit code 2. Build might be incomplete.
+13:46:14 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:365:17: warning: unused variable 'cs' [-Wunused-variable]
+  365 |         uint8_t cs = BQ_ReadU8(0x07);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:364:17: warning: unused variable 'sc' [-Wunused-variable]
+  364 |         uint8_t sc = BQ_ReadU8(0x06);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:363:17: warning: unused variable 'bs' [-Wunused-variable]
+  363 |         uint8_t bs = BQ_ReadU8(0x05);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:362:17: warning: unused variable 'sb' [-Wunused-variable]
+  362 |         uint8_t sb = BQ_ReadU8(0x04);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:360:17: warning: unused variable 'sa' [-Wunused-variable]
+  360 |         uint8_t sa = BQ_ReadU8(0x02);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:358:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  358 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  24176	     92	   2236	  26504	   6788	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
+13:46:30 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-size  STM32CubeIDE.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24176	     92	   2236	  26504	   6788	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+13:48:43 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:384:13: error: 'control_status' undeclared (first use in this function)
+  384 |             control_status,
+      |             ^~~~~~~~~~~~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:384:13: note: each undeclared identifier is reported only once for each function it appears in
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:371:18: warning: unused variable 'batt' [-Wunused-variable]
+  371 |         uint16_t batt = BQ_ReadU16(0x12);
+      |                  ^~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:370:18: warning: unused variable 'ctrl' [-Wunused-variable]
+  370 |         uint16_t ctrl = BQ_ReadU16(0x00);
+      |                  ^~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:365:17: warning: unused variable 'cs' [-Wunused-variable]
+  365 |         uint8_t cs = BQ_ReadU8(0x07);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:364:17: warning: unused variable 'sc' [-Wunused-variable]
+  364 |         uint8_t sc = BQ_ReadU8(0x06);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:363:17: warning: unused variable 'bs' [-Wunused-variable]
+  363 |         uint8_t bs = BQ_ReadU8(0x05);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:362:17: warning: unused variable 'sb' [-Wunused-variable]
+  362 |         uint8_t sb = BQ_ReadU8(0x04);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:360:17: warning: unused variable 'sa' [-Wunused-variable]
+  360 |         uint8_t sa = BQ_ReadU8(0x02);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:358:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  358 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+make: *** [Application/User/Core/subdir.mk:31: Application/User/Core/main.o] Error 1
+"make -j20 all" terminated with exit code 2. Build might be incomplete.
+13:48:51 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:384:13: error: 'control_status' undeclared (first use in this function)
+  384 |             control_status,
+      |             ^~~~~~~~~~~~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:384:13: note: each undeclared identifier is reported only once for each function it appears in
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:371:18: warning: unused variable 'batt' [-Wunused-variable]
+  371 |         uint16_t batt = BQ_ReadU16(0x12);
+      |                  ^~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:370:18: warning: unused variable 'ctrl' [-Wunused-variable]
+  370 |         uint16_t ctrl = BQ_ReadU16(0x00);
+      |                  ^~~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:365:17: warning: unused variable 'cs' [-Wunused-variable]
+  365 |         uint8_t cs = BQ_ReadU8(0x07);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:364:17: warning: unused variable 'sc' [-Wunused-variable]
+  364 |         uint8_t sc = BQ_ReadU8(0x06);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:363:17: warning: unused variable 'bs' [-Wunused-variable]
+  363 |         uint8_t bs = BQ_ReadU8(0x05);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:362:17: warning: unused variable 'sb' [-Wunused-variable]
+  362 |         uint8_t sb = BQ_ReadU8(0x04);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:360:17: warning: unused variable 'sa' [-Wunused-variable]
+  360 |         uint8_t sa = BQ_ReadU8(0x02);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:358:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  358 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+make: *** [Application/User/Core/subdir.mk:31: Application/User/Core/main.o] Error 1
+"make -j20 all" terminated with exit code 2. Build might be incomplete.
+13:49:17 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:365:17: warning: unused variable 'cs' [-Wunused-variable]
+  365 |         uint8_t cs = BQ_ReadU8(0x07);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:364:17: warning: unused variable 'sc' [-Wunused-variable]
+  364 |         uint8_t sc = BQ_ReadU8(0x06);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:363:17: warning: unused variable 'bs' [-Wunused-variable]
+  363 |         uint8_t bs = BQ_ReadU8(0x05);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:362:17: warning: unused variable 'sb' [-Wunused-variable]
+  362 |         uint8_t sb = BQ_ReadU8(0x04);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:360:17: warning: unused variable 'sa' [-Wunused-variable]
+  360 |         uint8_t sa = BQ_ReadU8(0x02);
+      |                 ^~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:358:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  358 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  24248	     92	   2236	  26576	   67d0	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
+13:51:29 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:348:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  348 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  24124	     92	   2236	  26452	   6754	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
+13:51:43 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-size  STM32CubeIDE.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24124	     92	   2236	  26452	   6754	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+13:54:36 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'BQ_SetVcellMode':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:266:10: error: redeclaration of 'buf' with no linkage
+  266 |     char buf[80];
+      |          ^~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:257:10: note: previous declaration of 'buf' with type 'char[80]'
+  257 |     char buf[80];
+      |          ^~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:375:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  375 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+make: *** [Application/User/Core/subdir.mk:31: Application/User/Core/main.o] Error 1
+"make -j20 all" terminated with exit code 2. Build might be incomplete.
+13:54:45 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'BQ_SetVcellMode':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:266:10: error: redeclaration of 'buf' with no linkage
+  266 |     char buf[80];
+      |          ^~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:257:10: note: previous declaration of 'buf' with type 'char[80]'
+  257 |     char buf[80];
+      |          ^~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:375:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  375 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+make: *** [Application/User/Core/subdir.mk:31: Application/User/Core/main.o] Error 1
+"make -j20 all" terminated with exit code 2. Build might be incomplete.
+13:54:52 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'BQ_SetVcellMode':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:266:10: error: redeclaration of 'buf' with no linkage
+  266 |     char buf[80];
+      |          ^~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:257:10: note: previous declaration of 'buf' with type 'char[80]'
+  257 |     char buf[80];
+      |          ^~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:375:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  375 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+make: *** [Application/User/Core/subdir.mk:31: Application/User/Core/main.o] Error 1
+"make -j20 all" terminated with exit code 2. Build might be incomplete.
+13:55:11 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'BQ_SetVcellMode':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:267:10: error: redeclaration of 'buf' with no linkage
+  267 |     char buf[80];
+      |          ^~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:258:10: note: previous declaration of 'buf' with type 'char[80]'
+  258 |     char buf[80];
+      |          ^~~
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:376:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  376 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+make: *** [Application/User/Core/subdir.mk:31: Application/User/Core/main.o] Error 1
+"make -j20 all" terminated with exit code 2. Build might be incomplete.
+13:58:25 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:376:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  376 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  24328	     92	   2236	  26656	   6820	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
+13:58:35 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-size  STM32CubeIDE.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24328	     92	   2236	  26656	   6820	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+14:00:35 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-size  STM32CubeIDE.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24328	     92	   2236	  26656	   6820	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+14:04:48 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:377:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  377 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  24328	     92	   2236	  26656	   6820	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
+14:07:20 **** Incremental Build of configuration Debug for project STM32CubeIDE ****
+make -j20 all 
+arm-none-eabi-gcc "/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G031xx -c -I../../Core/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc -I../../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Application/User/Core/main.d" -MT"Application/User/Core/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Application/User/Core/main.o"
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c: In function 'main':
+/home/eunseon/STM_ws/cocel_battery_monitor/Core/Src/main.c:377:15: warning: unused variable 'temp_C' [-Wunused-variable]
+  377 |         float temp_C = (int_temp_raw * 0.1f) - 273.15f;
+      |               ^~~~~~
+arm-none-eabi-gcc -o "STM32CubeIDE.elf" @"objects.list"   -mcpu=cortex-m0plus -T"/home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/STM32G031K8UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32CubeIDE.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: STM32CubeIDE.elf
+ 
+arm-none-eabi-size  STM32CubeIDE.elf 
+arm-none-eabi-objdump -h -S STM32CubeIDE.elf  > "STM32CubeIDE.list"
+   text	   data	    bss	    dec	    hex	filename
+  23608	     92	   2236	  25936	   6550	STM32CubeIDE.elf
+Finished building: default.size.stdout
+ 
+Finished building: STM32CubeIDE.list
+ 
