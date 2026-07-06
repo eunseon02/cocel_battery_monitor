@@ -34,14 +34,25 @@
 /* USER CODE BEGIN PD */
 #define BQ76942_ADDR  0x10
 
+#define DM_VCELL_MODE       0x9304 // Vcell mode
+
+// CONFIG_UPDATE mode
 #define CMD_SET_CFGUPDATE   0x0090
 #define CMD_EXIT_CFGUPDATE  0x0092
-#define CMD_FET_ENABLE      0x0022
-
-#define DM_VCELL_MODE       0x9304
-
 #define BATT_STATUS_REG     0x12
 #define BATT_CFGUPDATE      0x0001
+
+
+// Protection
+#define DM_ENABLED_PROT_A      0x9261
+#define DM_ENABLED_PROT_B      0x9262
+#define DM_ENABLED_PROT_C      0x9263
+
+// FET control
+#define CMD_FET_ENABLE      0x0022
+#define CMD_ALL_FETS_ON        0x0096
+
+#define DM_BALANCING_CONFIGURATION   0x9335 // Cell balancing
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -76,22 +87,39 @@ static void MX_USART1_UART_Init(void);
 static void MX_TIM2_Init(void);
 static void MX_I2C1_Init(void);
 /* USER CODE BEGIN PFP */
+// Direct command read functions
 uint8_t BQ_ReadU8(uint8_t reg);
 uint16_t BQ_ReadU16(uint8_t reg);
 int16_t BQ_ReadI16(uint8_t reg);
 
-void UART_Print(char *msg);
+// Data Memory read/write functions
+void BQ_WriteDataMemoryU8(uint16_t addr, uint8_t value);
+uint8_t BQ_ReadDataMemoryU8(uint16_t addr);
+void BQ_WriteDataMemoryU16(uint16_t addr, uint16_t value);
+uint16_t BQ_ReadDataMemoryU16(uint16_t addr);
 
+// BQ76942 configuration functions
+void BQ_SetVcellMode(uint8_t cell_count);
+void BQ_DisableCellBalancing(void);
+void BQ_DisableProtections(void);
+void BQ_EnableFETs(void);
+
+// Subcommand / command helper functions
 void BQ_WriteSubcommand(uint16_t subcmd);
 uint8_t BQ_Checksum(uint16_t addr, uint8_t *data, uint8_t len);
-uint16_t BQ_ReadDataMemoryU16(uint16_t addr);
-void BQ_WriteDataMemoryU16(uint16_t addr, uint16_t value);
-void BQ_SetVcellMode(uint8_t cell_count);
 uint8_t BQ_WaitCfgUpdate(uint8_t enter);
+
+
+// Debug / UART helper functions
+void UART_Print(char *msg);
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+/* ============================================================
+ * Direct Command Read Functions
+ * ============================================================ */
 uint8_t BQ_ReadU8(uint8_t reg)
 {
     uint8_t data = 0;
@@ -105,9 +133,7 @@ uint8_t BQ_ReadU8(uint8_t reg)
 
     return data;
 }
-// BQ76942의 16-bit 레지스터 값을 읽는 함수
-// reg: 읽을 레지스터 주소 - 데이터시트에 있음
-// return: 읽은 16-bit 값, I2C 실패 시 0xFFFF 반환
+// Read 16-bit
 uint16_t BQ_ReadU16(uint8_t reg)
 {
     uint8_t data[2] = {0};
@@ -131,50 +157,48 @@ uint16_t BQ_ReadU16(uint8_t reg)
 
     return data[0] | (data[1] << 8);
 }
-// BQ76942의 signed 16-bit 값을 읽는 함수
-// 전류처럼 음수가 나올 수 있는 값
+// Read signed 16-bit
 int16_t BQ_ReadI16(uint8_t reg)
 {
     return (int16_t)BQ_ReadU16(reg);
 }
-
-// UART 출력
-void UART_Print(char *msg)
-{
-    HAL_UART_Transmit(&huart1, (uint8_t*)msg, strlen(msg), 100);
-}
-// BQ76942에 subcommand를 쓰는 함수
-// 0x0022 = FET_ENABLE
-void BQ_WriteSubcommand(uint16_t subcmd)
-{
-    uint8_t data[2] = {
-        (uint8_t)(subcmd & 0xFF),
-        (uint8_t)(subcmd >> 8)
-    };
-
-    HAL_I2C_Mem_Write(&hi2c1, BQ76942_ADDR,
-                      0x3E,
-                      I2C_MEMADD_SIZE_8BIT,
-                      data, 2, 100);
-}
-
-uint8_t BQ_Checksum(uint16_t addr, uint8_t *data, uint8_t len)
-{
-    uint16_t sum = 0;
-
-    sum += (addr & 0xFF);
-    sum += (addr >> 8);
-
-    for(uint8_t i=0;i<len;i++)
-        sum += data[i];
-
-    return (uint8_t)(0xFF - (sum & 0xFF));
-}
-
-uint16_t BQ_ReadDataMemoryU16(uint16_t addr)
+/* ============================================================
+ * Data Memory Read / Write Functions
+ * ============================================================ */
+void BQ_WriteDataMemoryU8(uint16_t addr, uint8_t value)
 {
     uint8_t addr_buf[2];
-    uint8_t data_buf[2];
+    uint8_t data_buf[1];
+    uint8_t chk_len[2];
+
+    addr_buf[0] = addr & 0xFF;
+    addr_buf[1] = addr >> 8;
+
+    data_buf[0] = value;
+
+    chk_len[0] = BQ_Checksum(addr, data_buf, 1);
+    chk_len[1] = 1 + 4;   // data 1 byte + addr 2 + checksum/len 2 = 5
+
+    HAL_I2C_Mem_Write(&hi2c1, BQ76942_ADDR,
+                      0x3E, I2C_MEMADD_SIZE_8BIT,
+                      addr_buf, 2, 100);
+    HAL_Delay(2);
+
+    HAL_I2C_Mem_Write(&hi2c1, BQ76942_ADDR,
+                      0x40, I2C_MEMADD_SIZE_8BIT,
+                      data_buf, 1, 100);
+    HAL_Delay(2);
+
+    HAL_I2C_Mem_Write(&hi2c1, BQ76942_ADDR,
+                      0x60, I2C_MEMADD_SIZE_8BIT,
+                      chk_len, 2, 100);
+    HAL_Delay(10);
+}
+
+uint8_t BQ_ReadDataMemoryU8(uint16_t addr)
+{
+    uint8_t addr_buf[2];
+    uint8_t data = 0;
 
     addr_buf[0] = addr & 0xFF;
     addr_buf[1] = addr >> 8;
@@ -187,9 +211,9 @@ uint16_t BQ_ReadDataMemoryU16(uint16_t addr)
 
     HAL_I2C_Mem_Read(&hi2c1, BQ76942_ADDR,
                      0x40, I2C_MEMADD_SIZE_8BIT,
-                     data_buf, 2, 100);
+                     &data, 1, 100);
 
-    return data_buf[0] | (data_buf[1] << 8);
+    return data;
 }
 
 void BQ_WriteDataMemoryU16(uint16_t addr, uint16_t value)
@@ -226,15 +250,183 @@ void BQ_WriteDataMemoryU16(uint16_t addr, uint16_t value)
     HAL_Delay(10);
 }
 
+uint16_t BQ_ReadDataMemoryU16(uint16_t addr)
+{
+    uint8_t addr_buf[2];
+    uint8_t data_buf[2];
+
+    addr_buf[0] = addr & 0xFF;
+    addr_buf[1] = addr >> 8;
+
+    HAL_I2C_Mem_Write(&hi2c1, BQ76942_ADDR,
+                      0x3E, I2C_MEMADD_SIZE_8BIT,
+                      addr_buf, 2, 100);
+
+    HAL_Delay(10);
+
+    HAL_I2C_Mem_Read(&hi2c1, BQ76942_ADDR,
+                     0x40, I2C_MEMADD_SIZE_8BIT,
+                     data_buf, 2, 100);
+
+    return data_buf[0] | (data_buf[1] << 8);
+}
+/* ============================================================
+ * BQ76942 Configuration Functions
+ * ============================================================ */
+
+void BQ_DisableProtections(void)
+{
+    char buf[120];
+
+    BQ_WriteSubcommand(CMD_SET_CFGUPDATE);
+    if (!BQ_WaitCfgUpdate(1))
+    {
+        UART_Print("CFGUPDATE enter failed\r\n");
+        return;
+    }
+
+    // Disable all primary protections for debugging
+    BQ_WriteDataMemoryU8(DM_ENABLED_PROT_A, 0x00);
+    BQ_WriteDataMemoryU8(DM_ENABLED_PROT_B, 0x00);
+    BQ_WriteDataMemoryU8(DM_ENABLED_PROT_C, 0x00);
+
+    uint8_t pa = BQ_ReadDataMemoryU8(DM_ENABLED_PROT_A);
+    uint8_t pb = BQ_ReadDataMemoryU8(DM_ENABLED_PROT_B);
+    uint8_t pc = BQ_ReadDataMemoryU8(DM_ENABLED_PROT_C);
+
+    sprintf(buf, "Protection RB PA=0x%02X PB=0x%02X PC=0x%02X\r\n", pa, pb, pc);
+    UART_Print(buf);
+
+    BQ_WriteSubcommand(CMD_EXIT_CFGUPDATE);
+    if (!BQ_WaitCfgUpdate(0))
+    {
+        UART_Print("CFGUPDATE exit failed\r\n");
+        return;
+    }
+}
+
+// Vcell Mode setting - Tech. Ref. Manu. 13.3.2.19
+void BQ_SetVcellMode(uint8_t cell_count)
+{
+    uint16_t mode;
+    char buf[120];
+
+    if (cell_count == 4)
+    {
+        mode = 0x000F;   // Cell1~Cell4 enabled
+    }
+    else if (cell_count == 6)
+    {
+        mode = 0x003F;   // Cell1~Cell6 enabled
+    }
+    else
+    {
+        UART_Print("Invalid cell count\r\n");
+        return;
+    }
+
+    BQ_WriteSubcommand(CMD_SET_CFGUPDATE);
+
+    if (!BQ_WaitCfgUpdate(1))
+    {
+        UART_Print("CFGUPDATE enter failed\r\n");
+        return;
+    }
+
+    // Set Vcell Mode
+    BQ_WriteDataMemoryU16(DM_VCELL_MODE, mode);
+
+    uint16_t rb = BQ_ReadDataMemoryU16(DM_VCELL_MODE);
+
+    sprintf(buf, "VcellMode set=0x%04X readback=0x%04X\r\n", mode, rb);
+    UART_Print(buf);
+
+    BQ_WriteSubcommand(CMD_EXIT_CFGUPDATE);
+
+    if (!BQ_WaitCfgUpdate(0))
+    {
+        UART_Print("CFGUPDATE exit failed\r\n");
+        return;
+    }
+}
+
+void BQ_DisableCellBalancing(void)
+{
+    char buf[120];
+
+    BQ_WriteSubcommand(CMD_SET_CFGUPDATE);
+    if (!BQ_WaitCfgUpdate(1))
+    {
+        UART_Print("CFGUPDATE enter failed\r\n");
+        return;
+    }
+
+    BQ_WriteDataMemoryU8(DM_BALANCING_CONFIGURATION, 0x10); // Disable host-controlled cell balancing
+    HAL_Delay(50);
+
+    uint8_t rb = BQ_ReadDataMemoryU8(DM_BALANCING_CONFIGURATION);
+
+    sprintf(buf, "CellBalancingConfig=0x%02X\r\n", rb);
+    UART_Print(buf);
+
+    BQ_WriteSubcommand(CMD_EXIT_CFGUPDATE);
+    if (!BQ_WaitCfgUpdate(0))
+    {
+        UART_Print("CFGUPDATE exit failed\r\n");
+        return;
+    }
+}
+/* ============================================================
+ * FET Control Functions
+ * ============================================================ */
+void BQ_EnableFETs(void)
+{
+    BQ_WriteSubcommand(CMD_FET_ENABLE);
+    HAL_Delay(100);
+
+    BQ_WriteSubcommand(CMD_ALL_FETS_ON);
+    HAL_Delay(100);
+}
+
+/* ============================================================
+ * Subcommand / Command Helper Functions
+ * ============================================================ */
+void BQ_WriteSubcommand(uint16_t subcmd)
+{
+    uint8_t data[2] = {
+        (uint8_t)(subcmd & 0xFF),
+        (uint8_t)(subcmd >> 8)
+    };
+
+    HAL_I2C_Mem_Write(&hi2c1, BQ76942_ADDR,
+                      0x3E,
+                      I2C_MEMADD_SIZE_8BIT,
+                      data, 2, 100);
+}
+
+uint8_t BQ_Checksum(uint16_t addr, uint8_t *data, uint8_t len)
+{
+    uint16_t sum = 0;
+
+    sum += (addr & 0xFF);
+    sum += (addr >> 8);
+
+    for(uint8_t i=0;i<len;i++)
+        sum += data[i];
+
+    return (uint8_t)(0xFF - (sum & 0xFF));
+}
+
+// CONFIG_UPDATE Mode - Tech. Ref. Manu. 7.6
 uint8_t BQ_WaitCfgUpdate(uint8_t enter)
 {
     for (int i = 0; i < 50; i++)
     {
-        uint16_t batt = BQ_ReadU16(BATT_STATUS_REG);
+        uint16_t batt = BQ_ReadU16(BATT_STATUS_REG); // Battery Status
 
         if (enter)
         {
-            if (batt & BATT_CFGUPDATE) return 1;
+            if (batt & BATT_CFGUPDATE) return 1; // CONFIG_UPDATE mode
         }
         else
         {
@@ -247,34 +439,12 @@ uint8_t BQ_WaitCfgUpdate(uint8_t enter)
     return 0;
 }
 
-void BQ_SetVcellMode(uint8_t cell_count)
+/* ============================================================
+ * Debug / UART Helper Functions
+ * ============================================================ */
+void UART_Print(char *msg)
 {
-    uint16_t mode = (cell_count == 4) ? 0x000F : 0x003F;
-
-    BQ_WriteSubcommand(CMD_SET_CFGUPDATE);
-    HAL_Delay(1000);
-
-    uint16_t batt1 = BQ_ReadU16(0x12);
-    char buf[80];
-    sprintf(buf, "after SET_CFGUPDATE batt=0x%04X\r\n", batt1);
-    UART_Print(buf);
-
-    BQ_WriteDataMemoryU16(DM_VCELL_MODE, mode);
-    HAL_Delay(500);
-
-    // Check cell mode
-    uint16_t rb = BQ_ReadDataMemoryU16(DM_VCELL_MODE);
-
-    char buf_[80];
-    sprintf(buf_, "VcellMode readback=0x%04X\r\n", rb);
-    UART_Print(buf_);
-
-    BQ_WriteSubcommand(CMD_EXIT_CFGUPDATE);
-    HAL_Delay(1000);
-
-    uint16_t batt2 = BQ_ReadU16(0x12);
-    sprintf(buf, "after EXIT_CFGUPDATE batt=0x%04X\r\n", batt2);
-    UART_Print(buf);
+    HAL_UART_Transmit(&huart1, (uint8_t*)msg, strlen(msg), 100);
 }
 
 /* USER CODE END 0 */
@@ -325,15 +495,15 @@ int main(void)
   //  }
 
 
-  // ARM_SW 핀 HIGH
+  // Set ARM_SW pin HIGH
   HAL_GPIO_WritePin(ARM_SW_GPIO_Port, ARM_SW_Pin, GPIO_PIN_SET);
   HAL_Delay(300);
 
   // Vcell Mode settings - BQ Tech. Ref. Manu. 13.3.2.19
-//  BQ_SetVcellMode(4);        // using 4-cell mode
-  BQ_WriteSubcommand(CMD_FET_ENABLE);
-  HAL_Delay(500);
-
+  BQ_SetVcellMode(4);        // using 4-cell mode
+  BQ_DisableCellBalancing(); // Disable cell balancing
+  BQ_DisableProtections(); // Disable Protections A, B, C
+  BQ_EnableFETs();
 
   bq_ready = HAL_I2C_IsDeviceReady(&hi2c1, BQ76942_ADDR, 3, 100);
 
@@ -351,7 +521,7 @@ int main(void)
 //	// UART Test
 //	HAL_UART_Transmit(&huart1, (uint8_t*)"UART OK\r\n", 9, 100);
 //	HAL_Delay(1000);
-//	HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+	HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 //
 	cell1 = BQ_ReadU16(0x14);
 	HAL_Delay(5);

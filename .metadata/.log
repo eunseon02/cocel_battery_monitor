@@ -5302,3 +5302,298 @@ java.lang.Exception: localhost:61234: Connection timed out.
 
 !ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 14:07:20.139
 !MESSAGE Project is null
+
+!ENTRY org.eclipse.ui 4 0 2026-07-06 14:47:48.973
+!MESSAGE Unhandled event loop exception
+!STACK 0
+java.lang.NullPointerException
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 14:49:39.534
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 14:49:39.534
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 14:49:39.534
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 14:49:39.534
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 14:49:39.668
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 14:49:39.668
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 14:49:39.668
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 14:49:39.668
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-07-06 14:49:54.882
+!MESSAGE Error in final launch sequence:
+
+Failed to execute MI command:
+target remote localhost:61234
+
+Error message from debugger back end:
+localhost:61234: Connection timed out.
+!STACK 1
+org.eclipse.core.runtime.CoreException: Failed to execute MI command:
+target remote localhost:61234
+
+Error message from debugger back end:
+localhost:61234: Connection timed out.
+	at org.eclipse.cdt.dsf.concurrent.Query.get(Query.java:112)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launchDebugSession(GdbLaunchDelegate.java:252)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launchDebugger(GdbLaunchDelegate.java:109)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launch(GdbLaunchDelegate.java:97)
+	at com.st.stm32cube.ide.mcu.debug.launch.DSFDelegate.launch(DSFDelegate.java:334)
+	at org.eclipse.debug.internal.core.LaunchConfiguration.launch(LaunchConfiguration.java:805)
+	at org.eclipse.debug.internal.core.LaunchConfiguration.launch(LaunchConfiguration.java:716)
+	at org.eclipse.debug.internal.ui.DebugUIPlugin.buildAndLaunch(DebugUIPlugin.java:1054)
+	at org.eclipse.debug.internal.ui.DebugUIPlugin$1.run(DebugUIPlugin.java:1257)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+Caused by: java.lang.Exception: localhost:61234: Connection timed out.
+	at org.eclipse.cdt.dsf.mi.service.command.AbstractMIControl$RxThread.processMIOutput(AbstractMIControl.java:1024)
+	at org.eclipse.cdt.dsf.mi.service.command.AbstractMIControl$RxThread.run(AbstractMIControl.java:853)
+!SUBENTRY 1 org.eclipse.cdt.dsf.gdb 4 10004 2026-07-06 14:49:54.882
+!MESSAGE Failed to execute MI command:
+target remote localhost:61234
+
+Error message from debugger back end:
+localhost:61234: Connection timed out.
+!STACK 0
+java.lang.Exception: localhost:61234: Connection timed out.
+	at org.eclipse.cdt.dsf.mi.service.command.AbstractMIControl$RxThread.processMIOutput(AbstractMIControl.java:1024)
+	at org.eclipse.cdt.dsf.mi.service.command.AbstractMIControl$RxThread.run(AbstractMIControl.java:853)
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 14:52:56.686
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 14:52:56.686
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 14:52:56.686
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 14:52:56.686
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 14:52:56.819
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 14:52:56.819
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 14:52:56.819
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 14:52:56.819
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 104 2026-07-06 14:52:58.941
+!MESSAGE Program file does not exist
+!STACK 0
+java.io.FileNotFoundException: /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/Debug/STM32CubeIDE.elf not found
+	at org.eclipse.cdt.dsf.gdb.launching.LaunchUtils.verifyProgramPath(LaunchUtils.java:130)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.checkBinaryDetails(GdbLaunchDelegate.java:330)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launchDebugSession(GdbLaunchDelegate.java:152)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launchDebugger(GdbLaunchDelegate.java:109)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launch(GdbLaunchDelegate.java:97)
+	at com.st.stm32cube.ide.mcu.debug.launch.DSFDelegate.launch(DSFDelegate.java:334)
+	at org.eclipse.debug.internal.core.LaunchConfiguration.launch(LaunchConfiguration.java:805)
+	at org.eclipse.debug.internal.core.LaunchConfiguration.launch(LaunchConfiguration.java:716)
+	at org.eclipse.debug.internal.ui.DebugUIPlugin.buildAndLaunch(DebugUIPlugin.java:1054)
+	at org.eclipse.debug.internal.ui.DebugUIPlugin$1.run(DebugUIPlugin.java:1257)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 org.eclipse.cdt.dsf.gdb 4 104 2026-07-06 14:52:58.941
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/Debug/STM32CubeIDE.elf not found
+!STACK 0
+java.io.FileNotFoundException: /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE/Debug/STM32CubeIDE.elf not found
+	at org.eclipse.cdt.dsf.gdb.launching.LaunchUtils.verifyProgramPath(LaunchUtils.java:130)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.checkBinaryDetails(GdbLaunchDelegate.java:330)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launchDebugSession(GdbLaunchDelegate.java:152)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launchDebugger(GdbLaunchDelegate.java:109)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launch(GdbLaunchDelegate.java:97)
+	at com.st.stm32cube.ide.mcu.debug.launch.DSFDelegate.launch(DSFDelegate.java:334)
+	at org.eclipse.debug.internal.core.LaunchConfiguration.launch(LaunchConfiguration.java:805)
+	at org.eclipse.debug.internal.core.LaunchConfiguration.launch(LaunchConfiguration.java:716)
+	at org.eclipse.debug.internal.ui.DebugUIPlugin.buildAndLaunch(DebugUIPlugin.java:1054)
+	at org.eclipse.debug.internal.ui.DebugUIPlugin$1.run(DebugUIPlugin.java:1257)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 14:53:12.082
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 14:53:12.082
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 14:53:12.082
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 14:53:12.082
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 14:53:12.151
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 14:53:12.151
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 14:53:12.151
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 14:53:12.151
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 14:57:04.411
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 14:57:04.411
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 14:57:04.411
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 14:57:04.411
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 14:57:04.541
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 14:57:04.541
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 14:57:04.541
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 14:57:04.541
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 15:00:48.142
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 15:00:48.142
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 15:00:48.142
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 15:00:48.142
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 15:00:48.266
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 15:00:48.266
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 15:00:48.266
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 15:00:48.266
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.ui 4 0 2026-07-06 15:32:58.547
+!MESSAGE Unhandled event loop exception
+!STACK 0
+java.lang.NullPointerException
+
+!ENTRY org.eclipse.ui 4 0 2026-07-06 15:49:46.474
+!MESSAGE Unhandled event loop exception
+!STACK 0
+java.lang.NullPointerException
+
+!ENTRY org.eclipse.ui 4 0 2026-07-06 16:01:29.483
+!MESSAGE Unhandled event loop exception
+!STACK 0
+java.lang.NullPointerException
+
+!ENTRY org.eclipse.ui 4 0 2026-07-06 16:01:29.492
+!MESSAGE Unhandled event loop exception
+!STACK 0
+java.lang.NullPointerException
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 16:01:41.761
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 16:01:41.761
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 16:01:41.761
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 16:01:41.761
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 16:01:41.845
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 16:01:41.845
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 16:01:41.845
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 16:01:41.845
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 16:02:36.211
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 16:02:36.211
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 16:02:36.211
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 16:02:36.211
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 16:02:36.645
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 16:02:36.645
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 16:02:36.645
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 16:02:36.645
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 16:02:41.002
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 16:02:41.002
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 16:02:41.002
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 16:02:41.002
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.core.resources 4 77 2026-07-06 16:02:41.191
+!MESSAGE Invalid project description.
+!SUBENTRY 1 unknown 0 0 2026-07-06 16:02:41.191
+!MESSAGE OK
+!SUBENTRY 1 org.eclipse.core.resources 4 77 2026-07-06 16:02:41.191
+!MESSAGE /home/eunseon/STM_ws/cocel_battery_monitor/STM32CubeIDE overlaps the location of another project: 'STM32CubeIDE'
+
+!ENTRY com.st.stm32cube.common.projectcreation 4 0 2026-07-06 16:02:41.192
+!MESSAGE Project is null
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-07-06 16:02:42.773
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.gdb.internal.ui.actions.DsfTerminateCommand$3$1@3ed57bef): Status OK: unknown code=0 OK' resulted in a rejected execution exception.
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-07-06 16:02:49.029
+!MESSAGE Error in final launch sequence:
+
+Failed to execute MI command:
+target remote localhost:61234
+
+Error message from debugger back end:
+Remote communication error.  Target disconnected: Connection reset by peer.
+!STACK 1
+org.eclipse.core.runtime.CoreException: Failed to execute MI command:
+target remote localhost:61234
+
+Error message from debugger back end:
+Remote communication error.  Target disconnected: Connection reset by peer.
+	at org.eclipse.cdt.dsf.concurrent.Query.get(Query.java:112)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launchDebugSession(GdbLaunchDelegate.java:252)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launchDebugger(GdbLaunchDelegate.java:109)
+	at org.eclipse.cdt.dsf.gdb.launching.GdbLaunchDelegate.launch(GdbLaunchDelegate.java:97)
+	at com.st.stm32cube.ide.mcu.debug.launch.DSFDelegate.launch(DSFDelegate.java:334)
+	at org.eclipse.debug.internal.core.LaunchConfiguration.launch(LaunchConfiguration.java:805)
+	at org.eclipse.debug.internal.core.LaunchConfiguration.launch(LaunchConfiguration.java:716)
+	at org.eclipse.debug.internal.ui.DebugUIPlugin.buildAndLaunch(DebugUIPlugin.java:1054)
+	at org.eclipse.debug.internal.ui.DebugUIPlugin$1.run(DebugUIPlugin.java:1257)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+Caused by: java.lang.Exception: Remote communication error.  Target disconnected: Connection reset by peer.
+	at org.eclipse.cdt.dsf.mi.service.command.AbstractMIControl$RxThread.processMIOutput(AbstractMIControl.java:1024)
+	at org.eclipse.cdt.dsf.mi.service.command.AbstractMIControl$RxThread.run(AbstractMIControl.java:853)
+!SUBENTRY 1 org.eclipse.cdt.dsf.gdb 4 10004 2026-07-06 16:02:49.029
+!MESSAGE Failed to execute MI command:
+target remote localhost:61234
+
+Error message from debugger back end:
+Remote communication error.  Target disconnected: Connection reset by peer.
+!STACK 0
+java.lang.Exception: Remote communication error.  Target disconnected: Connection reset by peer.
+	at org.eclipse.cdt.dsf.mi.service.command.AbstractMIControl$RxThread.processMIOutput(AbstractMIControl.java:1024)
+	at org.eclipse.cdt.dsf.mi.service.command.AbstractMIControl$RxThread.run(AbstractMIControl.java:853)
